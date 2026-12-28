@@ -44,10 +44,15 @@
       font-weight: 600;
       border-bottom: 2px solid #1E3A5F;
     }
-    .tab-btn.active {
-      background-color: #1E3A5F;
-      color: #FAF9F6;
-      border-color: #1E3A5F;
+    .tab-btn.active,
+    .tab-btn.active:hover,
+    .tab-btn.active:focus {
+      background-color: #1E3A5F !important;
+      color: #FAF9F6 !important;
+      border-color: #1E3A5F !important;
+    }
+    .tab-btn:focus:not(:focus-visible) {
+      outline: none;
     }
     .method-btn.active {
       border-color: #1E3A5F;
@@ -137,7 +142,7 @@
         </div>
 
         <div class="text-sm leading-relaxed text-muted space-y-2 border-t border-hairline pt-4">
-          <p class="text-ink font-medium">Lecturer, Department of Data Science</p>
+          <p class="text-ink font-medium">Lecturer</p>
           <p>Universitas Islam Internasional Indonesia (UIII)</p>
           <p class="pt-1 text-ink font-medium">Honorary Associate / Fellow</p>
           <p>Wisconsin Center for Education Research (WCER), University of Wisconsin–Madison</p>
