@@ -1,25 +1,1498 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aziz Awaludin</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://aistudiocdn.com/react@^19.1.1/",
-    "react": "https://aistudiocdn.com/react@^19.1.1",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
-    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.20.0"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aziz Awaludin, Ph.D. — Educational Leadership, Policy &amp; Computational Social Science</title>
+  <meta name="description" content="Personal academic website of Aziz Awaludin, Ph.D. — Lecturer and Head of Data Science at UIII, Honorary Associate/Fellow at UW–Madison (WCER), and Fulbright Scholar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#1A1A1A',
+            muted: '#57534E',
+            hairline: '#E5E4DE',
+            navy: '#1E3A5F',
+            crimson: '#881337',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1A1A1A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .nav-link.active {
+      color: #1E3A5F;
+      font-weight: 600;
+      border-bottom: 2px solid #1E3A5F;
+    }
+    .tab-btn.active {
+      background-color: #1E3A5F;
+      color: #FAF9F6;
+      border-color: #1E3A5F;
+    }
+    .method-btn.active {
+      border-color: #1E3A5F;
+      color: #1E3A5F;
+      background-color: #EFF4F9;
+      font-weight: 500;
+    }
+    .teach-btn.active {
+      border-color: #1E3A5F;
+      color: #1E3A5F;
+      background-color: #EFF4F9;
+      font-weight: 500;
+    }
+    section {
+      scroll-margin-top: 5.5rem;
+    }
+    #toast {
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+  </style>
 </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
-  </body>
+<body class="bg-paper text-ink selection:bg-navy/15 selection:text-navy">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-hairline">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#about" class="font-editorial text-xl font-medium tracking-tight text-ink hover:text-navy transition-colors whitespace-nowrap">
+        Aziz Awaludin
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-sm text-muted">
+        <a href="#about" class="nav-link py-1 hover:text-ink transition-colors" data-section="about">About</a>
+        <a href="#research" class="nav-link py-1 hover:text-ink transition-colors" data-section="research">Research</a>
+        <a href="#publications" class="nav-link py-1 hover:text-ink transition-colors" data-section="publications">Publications</a>
+        <a href="#tools" class="nav-link py-1 hover:text-ink transition-colors" data-section="tools">Tools &amp; Books</a>
+        <a href="#teaching" class="nav-link py-1 hover:text-ink transition-colors" data-section="teaching">Teaching</a>
+        <a href="#talks" class="nav-link py-1 hover:text-ink transition-colors" data-section="talks">Talks</a>
+        <a href="#contact" class="nav-link py-1 hover:text-ink transition-colors" data-section="contact">Contact</a>
+      </nav>
+
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        class="md:hidden inline-flex items-center justify-center p-2 rounded border border-hairline text-ink hover:bg-white transition-colors"
+      >
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-hairline bg-paper px-5 py-3">
+      <div class="flex flex-col space-y-2 text-sm text-muted">
+        <a href="#about" class="mobile-nav-link py-1.5 hover:text-ink">About</a>
+        <a href="#research" class="mobile-nav-link py-1.5 hover:text-ink">Research</a>
+        <a href="#publications" class="mobile-nav-link py-1.5 hover:text-ink">Publications</a>
+        <a href="#tools" class="mobile-nav-link py-1.5 hover:text-ink">Tools &amp; Books</a>
+        <a href="#teaching" class="mobile-nav-link py-1.5 hover:text-ink">Teaching</a>
+        <a href="#talks" class="mobile-nav-link py-1.5 hover:text-ink">Invited Talks</a>
+        <a href="#contact" class="mobile-nav-link py-1.5 hover:text-ink">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-20">
+
+    <!-- ABOUT / HERO -->
+    <section id="about" class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+      <!-- Left Rail: Identity & Academic Links -->
+      <aside class="md:col-span-4 space-y-6 md:sticky md:top-24">
+        <div class="flex items-center gap-4 md:block md:space-y-4">
+          <div class="w-20 h-20 md:w-24 md:h-24 rounded-full border border-navy/25 bg-white flex items-center justify-center shrink-0">
+            <span class="font-editorial text-2xl md:text-3xl font-medium tracking-wide text-navy">AA</span>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-widest text-muted font-medium">Fulbright Scholar</p>
+            <h1 class="font-editorial text-3xl sm:text-4xl font-medium tracking-tight text-ink mt-1">
+              Aziz Awaludin, Ph.D.
+            </h1>
+          </div>
+        </div>
+
+        <div class="text-sm leading-relaxed text-muted space-y-2 border-t border-hairline pt-4">
+          <p class="text-ink font-medium">Lecturer &amp; Head of Data Science Department</p>
+          <p>Universitas Islam Internasional Indonesia (UIII)</p>
+          <p class="pt-1 text-ink font-medium">Honorary Associate / Fellow</p>
+          <p>Wisconsin Center for Education Research (WCER), University of Wisconsin–Madison</p>
+          <p class="pt-1 text-ink font-medium">Adjunct Teaching Faculty</p>
+          <p>Universitas Islam Bogor (UIB)</p>
+        </div>
+
+        <div class="border-t border-hairline pt-4 space-y-2 text-sm">
+          <a href="https://docs.google.com/document/d/1y-ieMYDn9EJSo0fqiY7nucn9MyVEFwv-sVXZcWl8CxY/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-1 text-navy hover:underline">
+            <span>Curriculum Vitae (CV)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://scholar.google.com/citations?user=jLnb3woAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-1 text-navy hover:underline">
+            <span>Google Scholar</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://github.com/azizawaludin" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-1 text-navy hover:underline">
+            <span>GitHub (@azizawaludin)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://call-ecl.wcer.wisc.edu/staff/awaludin-aziz/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-1 text-navy hover:underline">
+            <span>CALL/ECL Profile (UW–Madison)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Right Column: Bio, Education & Honors -->
+      <div class="md:col-span-8 space-y-10">
+        <div class="space-y-4">
+          <p class="font-editorial text-xl sm:text-2xl leading-relaxed text-ink">
+            I study how educational organizations build equity-centered leadership, combining computational social science with qualitative inquiry.
+          </p>
+          <p class="text-[15px] leading-7 text-muted">
+            I am a Lecturer and Head of the Data Science Department at Universitas Islam Internasional Indonesia (UIII), affiliated with the Department of Education, and an Honorary Associate/Fellow at the Wisconsin Center for Education Research (WCER), University of Wisconsin–Madison. I earned my Ph.D. in Educational Leadership and Policy Analysis at UW–Madison as a Fulbright Scholar, where my dissertation—<em>Networking for Equity</em>—received the 2025–2026 Dr. Carolyn Kelley Dissertation of the Year Award.
+          </p>
+          <p class="text-[15px] leading-7 text-muted">
+            My scholarship uses social network analysis (SNA), exponential random graph models (ERGMs), topic modeling, and mixed-methods discourse analysis to examine school leadership preparation, inter-organizational partnerships, generative AI in higher education, and global Islamic education scholarship. Beyond academic writing, I build open educational web applications and write books for students and young readers.
+          </p>
+        </div>
+
+        <!-- Education -->
+        <div class="border-t border-hairline pt-7 space-y-4">
+          <h2 class="text-xs uppercase tracking-widest text-muted font-semibold">Education</h2>
+          <ul class="space-y-4 text-sm">
+            <li class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <p class="font-medium text-ink">Ph.D. in Educational Leadership and Policy Analysis</p>
+                <p class="text-muted">University of Wisconsin–Madison, USA · Advisor: Richard R. Halverson</p>
+                <p class="text-muted text-xs mt-1">
+                  Dissertation: <a href="https://www.proquest.com/docview/3242882585/abstract/ED9238963FC449BPQ/1?accountid=465&amp;sourcetype=Dissertations%20&amp;Theses" target="_blank" rel="noopener noreferrer" class="text-navy hover:underline"><em>Networking for Equity: Investigating a Nationwide Initiative to Redesign School Principal Preparation Programs in the U.S.</em></a>
+                </p>
+              </div>
+              <span class="text-muted shrink-0 tabular-nums">2021–2025</span>
+            </li>
+            <li class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <p class="font-medium text-ink">M.Ed. in General Education Studies</p>
+                <p class="text-muted">Monash University, Melbourne, Australia · LPDP Scholar</p>
+              </div>
+              <span class="text-muted shrink-0 tabular-nums">2016–2018</span>
+            </li>
+            <li class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <p class="font-medium text-ink">B.Ed. in English Education</p>
+                <p class="text-muted">Syarif Hidayatullah State Islamic University (UIN) Jakarta, Indonesia · Best Graduate</p>
+              </div>
+              <span class="text-muted shrink-0 tabular-nums">2010–2015</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Selected Honors & Languages -->
+        <div class="border-t border-hairline pt-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div class="space-y-3">
+            <h2 class="text-xs uppercase tracking-widest text-muted font-semibold">Selected Honors</h2>
+            <ul class="space-y-2 text-sm text-muted">
+              <li><span class="text-ink font-medium">2025–2026</span> · Dr. Carolyn Kelley Dissertation of the Year Award (UW–Madison)</li>
+              <li><span class="text-ink font-medium">2025</span> · Foster-Polite Scholarship, AERA Division A</li>
+              <li><span class="text-ink font-medium">2021–2025</span> · Fulbright Fellowship, U.S. Department of State</li>
+              <li><span class="text-ink font-medium">2016–2018</span> · LPDP Scholarship, Ministry of Finance RI</li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <h2 class="text-xs uppercase tracking-widest text-muted font-semibold">Methods &amp; Languages</h2>
+            <div class="text-sm text-muted space-y-2">
+              <p><span class="text-ink font-medium">Research Tools:</span> R (statistical computing, SNA, ERGM, STM, ENA) &amp; MAXQDA (qualitative/mixed methods).</p>
+              <p><span class="text-ink font-medium">Languages:</span> Sundanese (native), Indonesian (native), English (fluent), Arabic (intermediate).</p>
+              <p><span class="text-ink font-medium">Memberships:</span> AERA, UCEA, ISQE, Fulbright Association.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" class="border-t border-hairline pt-12 space-y-8">
+      <div class="max-w-2xl">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">Research Agenda &amp; Projects</h2>
+        <p class="text-sm sm:text-[15px] text-muted mt-2 leading-relaxed">
+          My research sits at the intersection of educational leadership, policy networks, and computational social science—bridging large-scale quantitative modeling with grounded qualitative inquiry.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-hairline pt-6">
+        <div class="space-y-2">
+          <p class="text-xs uppercase tracking-widest text-navy font-semibold">01 · Leadership Networks</p>
+          <h3 class="font-editorial text-lg font-medium text-ink">Equity-Centered Principal Pipelines</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Core researcher on the Wallace Foundation–funded Comprehensive Assessment of Leadership for Learning / Equity-Centered Leadership (<a href="https://education.wisc.edu/news/graduate-students-build-professional-skills-and-networks-with-call-ecl/" target="_blank" rel="noopener noreferrer" class="text-navy hover:underline">CALL/ECL</a>) study across eight U.S. urban school districts (2021–present), collaborating with UW–Madison, Teachers College, UCLA, Brown, AIR, and WestEd.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs uppercase tracking-widest text-navy font-semibold">02 · Computational Education</p>
+          <h3 class="font-editorial text-lg font-medium text-ink">AI, Text Mining &amp; Bibliometrics</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Applying probabilistic topic modeling (STM/CTM), epistemic network analysis, and bibliometric mapping to tens of thousands of educational administration and Islamic education publications, alongside empirical studies of generative AI adoption in Indonesian and global higher education.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs uppercase tracking-widest text-navy font-semibold">03 · Policy &amp; Society</p>
+          <h3 class="font-editorial text-lg font-medium text-ink">Religious Moderation &amp; Digital Media</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Former researcher at PPIM UIN Jakarta on UNDP-partnered national initiatives (CONVEY &amp; MERIT, 2019–2021) and Principal Investigator for the Ministry of Religious Affairs project on mosque-based religious moderation guidelines, producing seven policy briefs and national handbooks.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="border-t border-hairline pt-12 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">Publications</h2>
+          <p class="text-sm text-muted mt-1">
+            Peer-reviewed journal articles, manuscripts under review, books, AERA proceedings, and policy briefs.
+          </p>
+        </div>
+        <a href="https://scholar.google.com/citations?user=jLnb3woAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="text-sm text-navy hover:underline shrink-0">
+          View Google Scholar profile ↗
+        </a>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="space-y-4 pt-2">
+        <!-- Category Tabs -->
+        <div id="pubTabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Publication categories">
+          <button type="button" role="tab" aria-selected="true" data-category="all" class="tab-btn active px-3.5 py-1.5 text-xs sm:text-sm rounded border border-hairline transition-colors">
+            All (<span id="count-all">0</span>)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category="journal" class="tab-btn px-3.5 py-1.5 text-xs sm:text-sm rounded border border-hairline text-muted hover:text-ink bg-white transition-colors">
+            Journal Articles (<span id="count-journal">0</span>)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category="review" class="tab-btn px-3.5 py-1.5 text-xs sm:text-sm rounded border border-hairline text-muted hover:text-ink bg-white transition-colors">
+            R&amp;R &amp; Under Review (<span id="count-review">0</span>)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category="book" class="tab-btn px-3.5 py-1.5 text-xs sm:text-sm rounded border border-hairline text-muted hover:text-ink bg-white transition-colors">
+            Books &amp; Thesis (<span id="count-book">0</span>)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category="aera" class="tab-btn px-3.5 py-1.5 text-xs sm:text-sm rounded border border-hairline text-muted hover:text-ink bg-white transition-colors">
+            AERA Proceedings (<span id="count-aera">0</span>)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category="policy" class="tab-btn px-3.5 py-1.5 text-xs sm:text-sm rounded border border-hairline text-muted hover:text-ink bg-white transition-colors">
+            Policy Briefs &amp; Op-Ed (<span id="count-policy">0</span>)
+          </button>
+        </div>
+
+        <!-- Method Filter + Search -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="methodFilters" class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="text-muted mr-1">Method:</span>
+            <button type="button" data-method="all" class="method-btn active px-2.5 py-1 rounded border border-hairline bg-white text-muted transition-colors">All</button>
+            <button type="button" data-method="Quantitative" class="method-btn px-2.5 py-1 rounded border border-hairline bg-white text-muted transition-colors">Quantitative</button>
+            <button type="button" data-method="Qualitative" class="method-btn px-2.5 py-1 rounded border border-hairline bg-white text-muted transition-colors">Qualitative</button>
+            <button type="button" data-method="Mixed Methods" class="method-btn px-2.5 py-1 rounded border border-hairline bg-white text-muted transition-colors">Mixed Methods</button>
+          </div>
+
+          <div class="relative w-full sm:w-72">
+            <label for="pubSearch" class="sr-only">Filter publications by keyword</label>
+            <input
+              id="pubSearch"
+              type="search"
+              placeholder="Search title, journal, year, co-author..."
+              class="w-full px-3 py-1.5 text-sm bg-white border border-hairline rounded focus:outline-none focus:border-navy text-ink placeholder:text-muted/70"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-muted border-b border-hairline pb-2">
+          <span id="pubResultSummary">Showing publications</span>
+          <button id="resetPubFilters" type="button" class="hidden text-navy hover:underline">Reset filters</button>
+        </div>
+      </div>
+
+      <!-- Publication List -->
+      <div id="pubList" class="divide-y divide-hairline"></div>
+    </section>
+
+    <!-- TOOLS & BOOKS -->
+    <section id="tools" class="border-t border-hairline pt-12 space-y-10">
+      <div>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">Digital Tools &amp; Selected Books</h2>
+        <p class="text-sm sm:text-[15px] text-muted mt-1 max-w-2xl">
+          Translating research and pedagogy into open web platforms for educators, students, and lifelong learners.
+        </p>
+      </div>
+
+      <!-- Interactive Tools -->
+      <div class="space-y-4">
+        <h3 class="text-xs uppercase tracking-widest text-muted font-semibold">Web Applications</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8 border-t border-hairline pt-6">
+          <article class="space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h4 class="font-editorial text-xl font-medium text-ink">TOEFLab</h4>
+              <a href="https://sites.google.com/view/azizawaludin/tools/toeflab" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-navy hover:underline shrink-0">Open app ↗</a>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              A computer-based academic English proficiency simulator featuring 60 full practice sets across Listening, Structure &amp; Written Expression, and Reading Comprehension, with Official Exam and instant-feedback Practice modes.
+            </p>
+          </article>
+
+          <article class="space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h4 class="font-editorial text-xl font-medium text-ink">R4DS Playground</h4>
+              <a href="https://sites.google.com/view/azizawaludin/tools/r4ds" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-navy hover:underline shrink-0">Open app ↗</a>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              An interactive, beginner-friendly R programming learning platform adapted from <em>R for Data Science (2e)</em>, featuring 20 scaffolded modules, 40 diagnostic exercises, cheat sheets, and an in-browser R sandbox.
+            </p>
+          </article>
+
+          <article class="space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h4 class="font-editorial text-xl font-medium text-ink">IMPACT</h4>
+              <a href="https://sites.google.com/view/azizawaludin/tools/impact" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-navy hover:underline shrink-0">Open app ↗</a>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Instrument for Measuring Preparation And Culturally-responsive Training—an executive diagnostic survey grounded in a systematic review of 786 academic articles (1966–2023) on educational leadership preparation.
+            </p>
+          </article>
+
+          <article class="space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h4 class="font-editorial text-xl font-medium text-ink">improvED</h4>
+              <a href="https://sites.google.com/view/azizawaludin/tools/improved" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-navy hover:underline shrink-0">Open app ↗</a>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              An AI-assisted institutional data science and coaching platform built for K–12 and higher education teachers, school principals, district coordinators, and educational data analysts.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Creative & Reference Books -->
+      <div class="space-y-4">
+        <h3 class="text-xs uppercase tracking-widest text-muted font-semibold">Featured Books</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-hairline pt-6 text-sm">
+          <div class="space-y-1.5">
+            <p class="text-xs text-muted tabular-nums">2025 · Picturebook</p>
+            <h4 class="font-editorial text-lg font-medium text-ink">My School of Dreams</h4>
+            <p class="text-muted leading-relaxed">An illustrated children's picturebook available in an interactive digital edition.</p>
+            <a href="https://sites.google.com/view/my-school-of-dreams/digital" target="_blank" rel="noopener noreferrer" class="inline-block pt-1 text-navy hover:underline">Read digital edition ↗</a>
+          </div>
+          <div class="space-y-1.5">
+            <p class="text-xs text-muted tabular-nums">2020 · Trilingual Dictionary</p>
+            <h4 class="font-editorial text-lg font-medium text-ink">Kamus Santri</h4>
+            <p class="text-muted leading-relaxed">Muslim Student Dictionary in Arabic, English, and Indonesian (El-Bukhari Institute; UIN Jakarta Student Achievement Award).</p>
+            <a href="https://www.tokopedia.com/zeralvestore/kamus-santri-3-bahasa-indonesia-inggris-arab-terbaik-dan-gaul?utm_source=google&amp;utm_medium=organic&amp;utm_campaign=pdp" target="_blank" rel="noopener noreferrer" class="inline-block pt-1 text-navy hover:underline">Book listing ↗</a>
+          </div>
+          <div class="space-y-1.5">
+            <p class="text-xs text-muted tabular-nums">2017 · Novel</p>
+            <h4 class="font-editorial text-lg font-medium text-ink">April</h4>
+            <p class="text-muted leading-relaxed">Published by Santri Nulis (Bogor, Indonesia), with a free digital reading edition.</p>
+            <a href="https://sites.google.com/view/april-novel/digital" target="_blank" rel="noopener noreferrer" class="inline-block pt-1 text-navy hover:underline">Read digital edition ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHING -->
+    <section id="teaching" class="border-t border-hairline pt-12 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">Teaching &amp; Mentorship</h2>
+          <p class="text-sm text-muted mt-1">
+            Graduate and undergraduate instruction in data science, computational methods, and educational leadership.
+          </p>
+        </div>
+
+        <div id="teachFilters" class="flex flex-wrap gap-1.5 text-xs">
+          <button type="button" data-inst="all" class="teach-btn active px-2.5 py-1 rounded border border-hairline bg-white text-muted transition-colors">All</button>
+          <button type="button" data-inst="UIII" class="teach-btn px-2.5 py-1 rounded border border-hairline bg-white text-muted transition-colors">UIII</button>
+          <button type="button" data-inst="UW–Madison" class="teach-btn px-2.5 py-1 rounded border border-hairline bg-white text-muted transition-colors">UW–Madison</button>
+          <button type="button" data-inst="Other" class="teach-btn px-2.5 py-1 rounded border border-hairline bg-white text-muted transition-colors">UIB &amp; UIN Jakarta</button>
+        </div>
+      </div>
+
+      <div id="teachList" class="divide-y divide-hairline border-t border-hairline"></div>
+    </section>
+
+    <!-- INVITED TALKS -->
+    <section id="talks" class="border-t border-hairline pt-12 space-y-6">
+      <div>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">Invited Talks &amp; Workshops</h2>
+        <p class="text-sm text-muted mt-1">Selected keynotes, guest lectures, and methodology workshops across North America, Australia, and Asia.</p>
+      </div>
+
+      <ul id="talksList" class="divide-y divide-hairline border-t border-hairline"></ul>
+    </section>
+
+    <!-- PUBLIC SERVICE & CONTACT -->
+    <section id="contact" class="border-t border-hairline pt-12 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-7 space-y-4">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">Public Service &amp; Community</h2>
+        <ul class="space-y-3 text-sm text-muted leading-relaxed">
+          <li>
+            <span class="text-ink font-medium">Academic Peer Reviewer (2025–present):</span> <em>Educational Policy</em>, <em>International Journal of Leadership in Education</em>, <em>Millah: Journal of Religious Studies</em>, and <em>Studia Islamika</em>.
+          </li>
+          <li>
+            <span class="text-ink font-medium">Co-Founder, Saung Ceria (2025–present):</span> A community-based early childhood learning center in Indonesia.
+          </li>
+          <li>
+            <span class="text-ink font-medium">Founder, <a href="https://www.instagram.com/digitalpesantren/" target="_blank" rel="noopener noreferrer" class="text-navy hover:underline">@digitalpesantren</a> (2016–2019):</span> An online Islamic learning platform serving 10,000+ followers.
+          </li>
+          <li>
+            <span class="text-ink font-medium">Organizational Leadership:</span> Secretary, PCINU United States &amp; Canada (2025–2027) and Australia–New Zealand (2016–2018); former Communications Specialist Intern at the Executive Office of the President of the Republic of Indonesia (Open Data Initiative, 2019).
+          </li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-5 space-y-4">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">Contact</h2>
+        <p class="text-sm text-muted leading-relaxed">
+          For research collaborations, invited lectures, or student advising, please reach out by email.
+        </p>
+
+        <div class="space-y-2.5 text-sm pt-1">
+          <div class="flex items-center justify-between gap-2 border border-hairline bg-white rounded px-3.5 py-2.5">
+            <a href="mailto:aziz.awaludin@uiii.ac.id" class="text-navy hover:underline truncate">aziz.awaludin@uiii.ac.id</a>
+            <button type="button" class="copy-email-btn text-xs text-muted hover:text-ink shrink-0" data-email="aziz.awaludin@uiii.ac.id">Copy</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 border border-hairline bg-white rounded px-3.5 py-2.5">
+            <a href="mailto:awaludin@wisc.edu" class="text-navy hover:underline truncate">awaludin@wisc.edu</a>
+            <button type="button" class="copy-email-btn text-xs text-muted hover:text-ink shrink-0" data-email="awaludin@wisc.edu">Copy</button>
+          </div>
+        </div>
+
+        <p class="text-xs text-muted pt-2">
+          Universitas Islam Internasional Indonesia (UIII), Depok, West Java, Indonesia · Hosted on GitHub Pages (<a href="https://github.com/azizawaludin" target="_blank" rel="noopener noreferrer" class="text-navy hover:underline">github.com/azizawaludin</a>).
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-hairline mt-12">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <p>&copy; <span id="footerYear">2026</span> Aziz Awaludin, Ph.D.</p>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/azizawaludin" target="_blank" rel="noopener noreferrer" class="hover:text-ink">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=jLnb3woAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Google Scholar</a>
+        <a href="https://call-ecl.wcer.wisc.edu/staff/awaludin-aziz/" target="_blank" rel="noopener noreferrer" class="hover:text-ink">WCER Profile</a>
+        <a href="#about" class="hover:text-ink">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 opacity-0 pointer-events-none translate-y-2 bg-ink text-paper text-xs sm:text-sm px-4 py-2.5 rounded shadow-md">
+    Copied to clipboard
+  </div>
+
+  <script>
+    const PUBLICATIONS = [
+      // Peer-Reviewed Journal Articles (11)
+      {
+        category: 'journal',
+        year: 'In Press',
+        sortYear: 2027,
+        title: 'Networked and Trust-Driven Redesign: Navigating the Evolution and Challenges of Equity-Centered Principal Preparation Partnerships',
+        authors: 'Awaludin, A.',
+        venue: 'American Journal of Education',
+        badge: 'Q1 · Accepted',
+        method: 'Mixed Methods',
+        url: 'https://docs.google.com/document/d/1BSZMoZuzzYoWX5smUIwH2E9531KCe1cfAj6184CxLDU/edit?usp=sharing',
+        linkLabel: 'Abstract'
+      },
+      {
+        category: 'journal',
+        year: 'In Press',
+        sortYear: 2027,
+        title: 'Capitalizing on the Learning Potential of Intentional Networks to Advance Leadership for Equity',
+        authors: 'Molle, D., Liou, Y. H., Fousek, B., Huang, Y.-Y., Awaludin, A., Childs, J., & Halverson, R. R.',
+        venue: 'Journal of Educational Change',
+        badge: 'Q1 · Accepted',
+        method: 'Qualitative',
+        url: 'https://docs.google.com/document/d/FmM1VF6SWa5ECSDQGAGcYJQgooAsLYHxLH1ekSXjuJJw/edit?usp=drivesdk',
+        linkLabel: 'Abstract'
+      },
+      {
+        category: 'journal',
+        year: 'In Press',
+        sortYear: 2027,
+        title: 'Global Networks, Trends, and Contributions in Islamic Education Scholarship: Examining the Centrality of Southeast Asia',
+        authors: 'Awaludin, A.',
+        venue: 'Studia Islamika',
+        badge: 'Q1 · Accepted',
+        method: 'Quantitative',
+        url: 'https://docs.google.com/document/d/1HNAFQ2F7SQt5F_kifycffJKXhLd0GfIfKrAIiFHLP_0/edit?usp=sharing',
+        linkLabel: 'Abstract'
+      },
+      {
+        category: 'journal',
+        year: '2026',
+        sortYear: 2026,
+        title: '“Connecting the Dots”: A Social Network Study of Inter-Organizational Partnerships for Designing Equity-Centered Principal Preparation Programs',
+        authors: 'Awaludin, A., & Halverson, R. R.',
+        venue: 'Journal of Educational Administration, 64(4), 438–452',
+        badge: 'Q1',
+        method: 'Quantitative',
+        url: 'https://www.emerald.com/jea/article/doi/10.1108/JEA-01-2025-0009/1342390/Connecting-the-dots-a-social-network-study-of',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'journal',
+        year: '2026',
+        sortYear: 2026,
+        title: 'How Organizations Learn: Investigating Boundary Crossing Activities for Redesigning Equity-Oriented Principal Preparation Programs',
+        authors: 'Awaludin, A., & Halverson, R. R.',
+        venue: 'Cogent Education, 13(1), 1–18',
+        badge: 'Q1',
+        method: 'Qualitative',
+        url: 'https://doi.org/10.1080/2331186X.2026.2697539',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'journal',
+        year: '2025',
+        sortYear: 2025,
+        title: 'Educational Leadership Preparation Research Through the Decades: Topics and Evolutions, 1966–2023',
+        authors: 'Awaludin, A.',
+        venue: 'International Journal of Leadership in Education, 1–23',
+        badge: 'Q1',
+        method: 'Quantitative',
+        url: 'https://doi.org/10.1080/13603124.2025.2544994',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'journal',
+        year: '2025',
+        sortYear: 2025,
+        title: 'Exploring the Evolution of District-University Partnerships Focused on Equity-Centered Leadership',
+        authors: 'Molle, D., Liou, Y. H., Childs, J., Saldaña, C., Clifford, M., Awaludin, A., Guan, X., Halverson, R. R., & Lee, Y.-S.',
+        venue: 'Journal of Professional Capital and Community, 10(2), 230–249',
+        badge: 'Q1',
+        method: 'Mixed Methods',
+        url: 'https://www.emerald.com/insight/content/doi/10.1108/jpcc-05-2024-0073/full/html',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'journal',
+        year: '2025',
+        sortYear: 2025,
+        title: 'Is Adaptive Inquiry Learning Effective for Improving Higher-Order Thinking Skills of Elementary School Students?',
+        authors: 'Narimo, S., Sulistyanto, H., Prayitno, H. J., Wulandari, M. D., Setyabudi, D. P., Sumardjoko, B., ... & Awaludin, A.',
+        venue: 'International Journal of Innovation and Learning, 37(2), 179–194',
+        badge: 'Q3',
+        method: 'Quantitative',
+        url: 'https://doi.org/10.1504/IJIL.2025.144198',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'journal',
+        year: '2024',
+        sortYear: 2024,
+        title: 'Documenting the Half-Century Evolution of Islamic Education Research: A Probabilistic Topic Modeling Study of the Literature from 1970 to 2023',
+        authors: 'Awaludin, A.',
+        venue: 'Studia Islamika, 31(3), 439–475',
+        badge: 'Q1',
+        method: 'Quantitative',
+        url: 'https://studiaislamika.ppimcensis.or.id/index.php/studia-islamika/article/view/41513',
+        linkLabel: 'Article'
+      },
+      {
+        category: 'journal',
+        year: '2023',
+        sortYear: 2023,
+        title: 'Using Digital Media During the COVID-19 Pandemic Era',
+        authors: 'Awaludin, A., Prayitno, H. J., & Haq, M. I.',
+        venue: 'Indonesian Journal on Learning and Advanced Education (IJOLAE), 5(1), 1–12',
+        badge: 'SINTA 2',
+        method: 'Qualitative',
+        url: 'https://doi.org/10.23917/ijolae.v5i1.19574',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'journal',
+        year: '2016',
+        sortYear: 2016,
+        title: 'Connecting the World: The Utilization of ICT for Rural Teacher Education in Indonesia',
+        authors: 'Awaludin, A.',
+        venue: 'Tarbiya: Journal of Education in Muslim Society, 3(2), 218–226',
+        badge: 'SINTA 1',
+        method: 'Qualitative',
+        url: 'https://doi.org/10.15408/tjems.v3i2.4984',
+        linkLabel: 'DOI'
+      },
+
+      // Revise-and-Resubmit & Under Review (10)
+      {
+        category: 'review',
+        year: 'R&R',
+        sortYear: 2026,
+        title: 'The Organizational Ecology of School Leadership: A Network Analysis of Extreme Demands and Resources',
+        authors: 'Awaludin, A.',
+        venue: 'Journal of School Leadership',
+        badge: 'Revise & Resubmit',
+        method: 'Quantitative',
+        url: 'https://docs.google.com/document/d/1cqymti0LxnPhJVqD5_QjDZfN6YZ9JkiJZ1p4F-wH5QU/edit?usp=sharing',
+        linkLabel: 'Abstract'
+      },
+      {
+        category: 'review',
+        year: 'R&R',
+        sortYear: 2026,
+        title: 'Understanding the Role of Generative Artificial Intelligence (GenAI) in Student Learning: Evidence from Indonesian Higher Education',
+        authors: 'Awaludin, A., Rahman, A. A., & Ibrahim, I.',
+        venue: 'Quarterly Review of Distance Education',
+        badge: 'Revise & Resubmit',
+        method: 'Mixed Methods',
+        url: 'https://docs.google.com/document/d/1IrTsGPBA351PLmPvdbTx0HQDcZEj93mZRceE5z18SD4/edit?usp=sharing',
+        linkLabel: 'Abstract'
+      },
+      {
+        category: 'review',
+        year: 'Under Review',
+        sortYear: 2026,
+        title: 'Crossing Boundaries for Change: A Comparative Mixed-Methods Study on Principal Preparation Program Redesigning',
+        authors: 'Awaludin, A., & Halverson, R. R.',
+        venue: 'Leadership and Policy in Schools',
+        badge: 'Under Review',
+        method: 'Mixed Methods',
+        url: 'https://docs.google.com/document/d/17xD7tpzzakjYrY679DheH8eHbO2x-2KQyKfOudj3qXY/edit?usp=sharing',
+        linkLabel: 'Abstract'
+      },
+      {
+        category: 'review',
+        year: 'Under Review',
+        sortYear: 2026,
+        title: 'Safe Harbors in Contentious Times: The Discursive Survival of Equity-Centered Principal Pipeline',
+        authors: 'Awaludin, A., & Halverson, R. R.',
+        venue: 'Educational Administration Quarterly',
+        badge: 'Under Review',
+        method: 'Mixed Methods',
+        url: 'https://docs.google.com/document/d/1EwF0x-G6EmGlwPNtAaUGnpz51BEqNwzGkNrxr3AAaJg/edit?usp=sharing',
+        linkLabel: 'Abstract'
+      },
+      {
+        category: 'review',
+        year: 'Under Review',
+        sortYear: 2026,
+        title: 'How Leadership Participation Drives Early-Career Teacher Job Satisfaction: Global Evidence from TALIS 2024',
+        authors: 'Awaludin, A.',
+        venue: 'Management in Education',
+        badge: 'Under Review',
+        method: 'Quantitative',
+        url: 'https://docs.google.com/document/d/1-LuugsvE_I3VhJy_XCwvRhk-bBqmoBy0xhf5R7IwkT8/edit?usp=sharing',
+        linkLabel: 'Abstract'
+      },
+      {
+        category: 'review',
+        year: 'Under Review',
+        sortYear: 2026,
+        title: 'From Risk Aversion to Algorithmic Discretion: How Professional Development Shapes the Network of AI Beliefs Among Global Educators',
+        authors: 'Awaludin, A.',
+        venue: 'Journal of Professional Capital and Community',
+        badge: 'Under Review',
+        method: 'Quantitative',
+        url: 'https://docs.google.com/document/d/19ezpc_r2hy3tdWp3iw_cLv5CkGSoTcroGj_YhsY5rlE/edit?usp=sharing',
+        linkLabel: 'Abstract'
+      },
+      {
+        category: 'review',
+        year: 'Under Review',
+        sortYear: 2026,
+        title: 'Networked Equity: A Relational Framework for School Leaders',
+        authors: 'Awaludin, A.',
+        venue: 'Improving Schools',
+        badge: 'Under Review',
+        method: 'Qualitative',
+        url: 'https://docs.google.com/document/d/1WEzxNbN6Qgn0_DeMgbRxClhDS7DdN4doGQvIGbY_lq4/edit?usp=sharing',
+        linkLabel: 'Abstract'
+      },
+      {
+        category: 'review',
+        year: 'Under Review',
+        sortYear: 2026,
+        title: 'Beyond the United States: A Global Bibliometric and Topic Modeling Review of Critical Race Theory in Educational Research, 1994–2023',
+        authors: 'Awaludin, A., & Aprilia, T.',
+        venue: 'Research in Comparative and International Education',
+        badge: 'Under Review',
+        method: 'Quantitative',
+        url: 'https://docs.google.com/document/d/1N5zYa5I7EhtsVleCFQzQ7IKXs8hXVasxLGpLEXeaC6M/edit?usp=sharing',
+        linkLabel: 'Abstract'
+      },
+      {
+        category: 'review',
+        year: 'Under Review',
+        sortYear: 2026,
+        title: 'Reframing Principal Preparation Through Equity and Partnership: A Mixed-Methods Study',
+        authors: 'Awaludin, A., & Halverson, R. R.',
+        venue: 'Management in Education',
+        badge: 'Under Review',
+        method: 'Mixed Methods',
+        url: 'https://docs.google.com/document/d/1QPuEtl-iJa4UaHC9ibGRrtupN5Qnuw716RoTnBqyS1c/edit?usp=sharing',
+        linkLabel: 'Abstract'
+      },
+      {
+        category: 'review',
+        year: 'Under Review',
+        sortYear: 2026,
+        title: 'Feeding the Archipelago',
+        authors: 'Awaludin, A.',
+        venue: 'Southeast Asian Studies',
+        badge: 'Under Review',
+        method: 'Mixed Methods',
+        url: 'https://docs.google.com/document/d/1hn5RV_rH5jamehUjrSZi7-75Khc4moI36fj_7La2erk/edit?usp=sharing',
+        linkLabel: 'Abstract'
+      },
+
+      // Books & Dissertation
+      {
+        category: 'book',
+        year: '2025',
+        sortYear: 2025,
+        title: 'Networking for Equity: Investigating a Nationwide Initiative to Redesign School Principal Preparation Programs in the U.S.',
+        authors: 'Awaludin, A.',
+        venue: 'Ph.D. Dissertation, University of Wisconsin–Madison (Dr. Carolyn Kelley Dissertation of the Year Award)',
+        badge: 'Dissertation',
+        method: 'Mixed Methods',
+        url: 'https://www.proquest.com/docview/3242882585/abstract/ED9238963FC449BPQ/1?accountid=465&sourcetype=Dissertations%20&%20Theses',
+        linkLabel: 'ProQuest'
+      },
+      {
+        category: 'book',
+        year: '2025',
+        sortYear: 2025,
+        title: 'My School of Dreams',
+        authors: 'Awaludin, A.',
+        venue: 'Illustrated Picturebook (Digital Edition)',
+        badge: 'Book',
+        method: 'Qualitative',
+        url: 'https://sites.google.com/view/my-school-of-dreams/digital',
+        linkLabel: 'Read'
+      },
+      {
+        category: 'book',
+        year: '2021',
+        sortYear: 2021,
+        title: 'Buku Saku: Pedoman Penguatan Moderasi Beragama di Masjid – Ceria Ahmad & Siti',
+        authors: 'Awaludin, A., Faiqoh, Faiz, F. F., El Hassan, F. K., Fajriyah, I. M. D., Hanifuddin, M., & Firdaus, W. M.',
+        venue: 'PPIM UIN Jakarta',
+        badge: 'Booklet',
+        method: 'Qualitative',
+        url: 'https://conveyindonesia.com/download/4424/',
+        linkLabel: 'Download'
+      },
+      {
+        category: 'book',
+        year: '2020',
+        sortYear: 2020,
+        title: 'Kamus Santri (Muslim Student Dictionary in Arabic, English, and Indonesian)',
+        authors: 'Awaludin, A.',
+        venue: 'El-Bukhari Institute, Tangerang Selatan',
+        badge: 'Dictionary',
+        method: 'Qualitative',
+        url: 'https://www.tokopedia.com/zeralvestore/kamus-santri-3-bahasa-indonesia-inggris-arab-terbaik-dan-gaul?utm_source=google&utm_medium=organic&utm_campaign=pdp',
+        linkLabel: 'Listing'
+      },
+      {
+        category: 'book',
+        year: '2020',
+        sortYear: 2020,
+        title: 'Beragama di Dunia Maya: Media Sosial dan Pandangan Keagamaan di Indonesia',
+        authors: 'Halimatusa’diyah, I., Sutanto, T., Nur Jannah, A., Awaludin, A., & Imam Fauzy, F.',
+        venue: 'PPIM UIN Jakarta',
+        badge: 'Monograph',
+        method: 'Mixed Methods',
+        url: '',
+        linkLabel: ''
+      },
+      {
+        category: 'book',
+        year: '2020',
+        sortYear: 2020,
+        title: 'Pedoman Penguatan Moderasi Beragama di Masjid (A Guide to Strengthen Religious Moderation at Mosque)',
+        authors: 'Awaludin, A., Faiqoh, Faiz, F. F., El Hassan, F. K., Fajriyah, I. M. D., Hanifuddin, M., & Firdaus, W. M.',
+        venue: 'Ministry of Religious Affairs, Republic of Indonesia',
+        badge: 'Book',
+        method: 'Qualitative',
+        url: 'https://conveyindonesia.com/download/4335/',
+        linkLabel: 'Download'
+      },
+      {
+        category: 'book',
+        year: '2017',
+        sortYear: 2017,
+        title: 'April',
+        authors: 'Awaludin, A.',
+        venue: 'Santri Nulis, Bogor (Novel)',
+        badge: 'Novel',
+        method: 'Qualitative',
+        url: 'https://sites.google.com/view/april-novel/digital',
+        linkLabel: 'Read'
+      },
+
+      // Selected AERA Proceedings (2023–2027)
+      {
+        category: 'aera',
+        year: '2027',
+        sortYear: 2027,
+        title: 'Networked Equity: Toward a Critical Framework for Relational Leadership in Educational Contexts',
+        authors: 'Awaludin, A.',
+        venue: 'AERA Annual Meeting, Toronto, Canada (Accepted · Paper Session)',
+        badge: 'AERA 2027',
+        method: 'Qualitative',
+        url: '',
+        linkLabel: ''
+      },
+      {
+        category: 'aera',
+        year: '2027',
+        sortYear: 2027,
+        title: 'Mapping Epistemic Power in Educational Leadership and Management: Evidence from 29,510 Publications',
+        authors: 'Awaludin, A.',
+        venue: 'AERA Annual Meeting, Toronto, Canada (Accepted · Roundtable)',
+        badge: 'AERA 2027',
+        method: 'Quantitative',
+        url: '',
+        linkLabel: ''
+      },
+      {
+        category: 'aera',
+        year: '2027',
+        sortYear: 2027,
+        title: 'The Organizational Ecology of School Leadership: A Network Analysis of Extreme Demands and Resources',
+        authors: 'Awaludin, A.',
+        venue: 'AERA Annual Meeting, Toronto, Canada (Accepted · Roundtable)',
+        badge: 'AERA 2027',
+        method: 'Quantitative',
+        url: '',
+        linkLabel: ''
+      },
+      {
+        category: 'aera',
+        year: '2026',
+        sortYear: 2026,
+        title: 'Feeling the Future: Indonesian Students’ Sentiments Toward Generative Artificial Intelligence for Learning',
+        authors: 'Awaludin, A., Ibrahim, I., & Rahman, A. A.',
+        venue: 'Proceedings of the 2026 AERA Annual Meeting, Los Angeles, CA',
+        badge: 'AERA 2026',
+        method: 'Quantitative',
+        url: 'https://doi.org/10.3102/2274824',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'aera',
+        year: '2026',
+        sortYear: 2026,
+        title: 'Knowledge, Equity, and Evolution in Educational Administration Research: A Review of 22,000 Articles (1920–2025)',
+        authors: 'Awaludin, A., & Falah, S.',
+        venue: 'Proceedings of the 2026 AERA Annual Meeting, Los Angeles, CA',
+        badge: 'AERA 2026',
+        method: 'Quantitative',
+        url: 'https://doi.org/10.3102/2335442',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'aera',
+        year: '2026',
+        sortYear: 2026,
+        title: 'What They Talked About When Talking About Equity: Discourse in Principal Pipeline Work',
+        authors: 'Awaludin, A., & Molle, D.',
+        venue: 'Proceedings of the 2026 AERA Annual Meeting, Los Angeles, CA',
+        badge: 'AERA 2026',
+        method: 'Mixed Methods',
+        url: 'https://doi.org/10.3102/2287716',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'aera',
+        year: '2026',
+        sortYear: 2026,
+        title: 'Understanding the Role of Generative Artificial Intelligence (GenAI) in Student Learning: Evidence from Indonesian Higher Education',
+        authors: 'Ibrahim, I., Awaludin, A., & Rahman, A. A.',
+        venue: 'Proceedings of the 2026 AERA Annual Meeting, Los Angeles, CA',
+        badge: 'AERA 2026',
+        method: 'Mixed Methods',
+        url: 'https://doi.org/10.3102/2280284',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'aera',
+        year: '2026',
+        sortYear: 2026,
+        title: 'Learning with Machines: Charting the Epistemic Map of Indonesian Students’ Perceptions of Generative Artificial Intelligence (GenAI)',
+        authors: 'Rahman, A. A., Awaludin, A., & Ibrahim, I.',
+        venue: 'Proceedings of the 2026 AERA Annual Meeting, Los Angeles, CA',
+        badge: 'AERA 2026',
+        method: 'Quantitative',
+        url: 'https://doi.org/10.3102/2279224',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'aera',
+        year: '2025',
+        sortYear: 2025,
+        title: '“Connecting the Dots”: Analyzing District Partnership Team Networks to Center Equity in School Principal Preparation',
+        authors: 'Awaludin, A., & Halverson, R. R.',
+        venue: 'Proceedings of the 2025 AERA Annual Meeting, Denver, CO',
+        badge: 'AERA 2025',
+        method: 'Quantitative',
+        url: 'https://doi.org/10.3102/2185329',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'aera',
+        year: '2025',
+        sortYear: 2025,
+        title: 'Detangling the Webs of Communication and Collaboration Networks of Organizations for Equity-Centered Principal Preparation',
+        authors: 'Awaludin, A., & Halverson, R. R.',
+        venue: 'Proceedings of the 2025 AERA Annual Meeting, Denver, CO',
+        badge: 'AERA 2025',
+        method: 'Mixed Methods',
+        url: 'https://doi.org/10.3102/2187484',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'aera',
+        year: '2024',
+        sortYear: 2024,
+        title: 'Tracing the Evolution of Educational Leader Preparation Research, 1966–2023: A Topographical and Automated Text Analysis',
+        authors: 'Awaludin, A.',
+        venue: 'Proceedings of the 2024 AERA Annual Meeting, Philadelphia, PA',
+        badge: 'AERA 2024',
+        method: 'Quantitative',
+        url: 'https://doi.org/10.3102/2097346',
+        linkLabel: 'DOI'
+      },
+      {
+        category: 'aera',
+        year: '2023',
+        sortYear: 2023,
+        title: 'Mapping Equity Discourses Within a Principal Pipeline Initiative of Urban School Districts: An Epistemic Network Study',
+        authors: 'Awaludin, A., & Halverson, R. R.',
+        venue: 'Proceedings of the 2023 AERA Annual Meeting, Chicago, IL',
+        badge: 'AERA 2023',
+        method: 'Mixed Methods',
+        url: 'https://doi.org/10.3102/2003227',
+        linkLabel: 'DOI'
+      },
+
+      // Policy Briefs & Op-Ed
+      {
+        category: 'policy',
+        year: '2021',
+        sortYear: 2021,
+        title: 'The Framework for the Implementation of Religious Moderation Policies',
+        authors: 'Jabali, F., Awaludin, A., Firdaus, W. M., & El Hassan, F. K.',
+        venue: 'CONVEY Indonesia Policy Brief, 2(1), 1–33',
+        badge: 'Policy Brief',
+        method: 'Qualitative',
+        url: 'https://conveyindonesia.com/download/4806/',
+        linkLabel: 'PDF'
+      },
+      {
+        category: 'policy',
+        year: '2020',
+        sortYear: 2020,
+        title: 'Religiusitas Masyarakat Indonesia: Temuan Indeks Kesalehan Sosial (IKS) 2020',
+        authors: 'Burhani, H., Awaludin, A., & Ulum, R.',
+        venue: 'Ministry of Religious Affairs, Republic of Indonesia, 3(1), 1–21',
+        badge: 'Policy Brief',
+        method: 'Quantitative',
+        url: 'https://simlitbang.balitbangdiklat.net/spdata/upload/policy_brief/16202941157._Policy_Brief_-_Indeks_Kesaalehan_Sosial_%5b2-2-2021%5d_.pdf',
+        linkLabel: 'PDF'
+      },
+      {
+        category: 'policy',
+        year: '2020',
+        sortYear: 2020,
+        title: 'Strengthening Religious Moderation in Indonesia (5-Part Policy Brief Series)',
+        authors: 'Jabali, F., Awaludin, A., & Firdaus, W. M.',
+        venue: 'CONVEY Indonesia, 1(1)–1(5) (Mosques, Higher Education, Islamic Counsellors, Teacher Production)',
+        badge: 'Policy Series',
+        method: 'Qualitative',
+        url: 'https://conveyindonesia.com/download/3174/',
+        linkLabel: 'PDF'
+      },
+      {
+        category: 'policy',
+        year: '2019',
+        sortYear: 2019,
+        title: 'Teknologi (bukan) solusi masalah pendidikan [Technology is (not) a solution to education problems]',
+        authors: 'Awaludin, A.',
+        venue: 'Detik.com (Op-Ed)',
+        badge: 'Op-Ed',
+        method: 'Qualitative',
+        url: 'https://news.detik.com/kolom/d-4642405/teknologi-bukan-solusi-masalahpendidikan',
+        linkLabel: 'Read'
+      }
+    ];
+
+    const TEACHING = [
+      {
+        institution: 'UIII',
+        instFull: 'Universitas Islam Internasional Indonesia',
+        role: 'Lecturer',
+        course: 'Applied Computational Methods for Digital Humanities and Social Sciences I (MAD 1 / MED 212)',
+        level: 'Graduate',
+        period: 'Fall 2026',
+        note: 'Course evaluation: 4.27/5 · Student midterm paper won Best Paper/Presentation at STREAMS 2026.'
+      },
+      {
+        institution: 'UIII',
+        instFull: 'Universitas Islam Internasional Indonesia',
+        role: 'Lecturer',
+        course: 'Domain Exploration and Research Design for Data Science (MDS 207)',
+        level: 'Graduate',
+        period: 'Spring 2026',
+        note: 'Course evaluation: 4.58/5 · Applied R labs and research design.'
+      },
+      {
+        institution: 'UIII',
+        instFull: 'Universitas Islam Internasional Indonesia',
+        role: 'Lecturer',
+        course: 'Wasaṭiyyah Islam for Society and Technology (UNI.101)',
+        level: 'Graduate',
+        period: 'Fall 2026',
+        note: 'Computational text analysis, AI ethics, and field engagement.'
+      },
+      {
+        institution: 'UIII',
+        instFull: 'Universitas Islam Internasional Indonesia',
+        role: 'Thesis Advisor',
+        course: 'Master’s Program in Data Science — TALIS 2024 Global Digital Pedagogy Thesis',
+        level: 'Graduate',
+        period: '2026–2027',
+        note: 'Supervising large-scale OECD TALIS 2024 survey modeling in R.'
+      },
+      {
+        institution: 'Other',
+        instFull: 'Universitas Islam Bogor (UIB)',
+        role: 'Adjunct Teaching Faculty',
+        course: 'Educational Leadership and Organizational Behavior',
+        level: 'Graduate (Online)',
+        period: 'Fall 2026',
+        note: 'Team-taught with Dr. Saiful Falah.'
+      },
+      {
+        institution: 'UW–Madison',
+        instFull: 'University of Wisconsin–Madison',
+        role: 'Teaching Assistant',
+        course: 'Financing Postsecondary Education (ELPA 831)',
+        level: 'Graduate',
+        period: 'Spring 2025',
+        note: 'Course evaluation: 4.53/5 · Primary instructor: Dr. Frank Fernandez.'
+      },
+      {
+        institution: 'UW–Madison',
+        instFull: 'University of Wisconsin–Madison',
+        role: 'Teaching Assistant',
+        course: 'Organizational Theory and Behavior in Education (ELPA 860)',
+        level: 'Graduate',
+        period: 'Fall 2023 & Fall 2024',
+        note: 'Course evaluations: 3.84/5, 4.30/5 · Primary instructors: Dr. Anjalé Welton, Dr. Frank Fernandez.'
+      },
+      {
+        institution: 'UW–Madison',
+        instFull: 'University of Wisconsin–Madison',
+        role: 'Teaching Assistant',
+        course: 'Advanced Research Methods in Educational Administration (ELPA 825)',
+        level: 'Graduate',
+        period: 'Fall 2023',
+        note: 'Course evaluation: 4.92/5 · Primary instructors: Dr. Richard Halverson & Dr. Carolyn Kelley.'
+      },
+      {
+        institution: 'UW–Madison',
+        instFull: 'University of Wisconsin–Madison',
+        role: 'Teaching Assistant',
+        course: 'Technology and School Leadership (ELPA 844)',
+        level: 'Graduate',
+        period: 'Spring 2022',
+        note: 'Course evaluation: 3.84/5 · Primary instructor: Dr. Richard Halverson.'
+      },
+      {
+        institution: 'Other',
+        instFull: 'UIN Syarif Hidayatullah Jakarta',
+        role: 'Teaching Assistant',
+        course: 'Media and Language Learning; Language Assessment and Evaluation',
+        level: 'Undergraduate',
+        period: '2015–2016',
+        note: 'Primary instructor: Dr. Tati Durriyah.'
+      }
+    ];
+
+    const TALKS = [
+      {
+        date: 'Dec 2026',
+        title: 'Computational Methods in Education: What They Look Like in Practice',
+        venue: 'Guest Lecture, Mitch and Leslie Frazer Faculty of Education, Ontario Tech University, Canada',
+        slides: 'https://docs.google.com/presentation/d/1DVrYOIqTGdwoqi9sKujpj5CIQTIiTWTpL8YpC_o0JNI/edit?usp=sharing'
+      },
+      {
+        date: 'Oct 2026',
+        title: 'Networking for Equity: How to Design Collaborative, Inclusive Educational Leadership Preparation Programs',
+        venue: 'Lunch Talk, Faculty of Education, Universitas Islam Internasional Indonesia',
+        slides: 'https://docs.google.com/presentation/d/1-KNz5dhSGwORJc4aWjZFSYZilvm8f8sw1QtlcCLSpHI/edit?usp=sharing'
+      },
+      {
+        date: 'Jul 2026',
+        title: 'Digital Transformation in Education: Generative Artificial Intelligence Adoption in Global Higher Education',
+        venue: '5th International Conference on Information Systems in Higher Education (ISHE), Paragon International University, Cambodia',
+        slides: 'https://docs.google.com/presentation/d/16IJn5tvwfrv0CuL7XolkwK4PQvTfX_KnTqgy4EE13G0/edit?usp=sharing'
+      },
+      {
+        date: 'Jul 2026',
+        title: 'Digital Innovation in Education: Generative Artificial Intelligence Adoption in Global and Indonesian Education',
+        venue: 'Indonesian Students’ International Conference (KIPI), The University of Sydney, Australia',
+        slides: 'https://docs.google.com/presentation/d/1ZYxcdT5lrfvETS1ukflVhFQScvcKbK6LC79BgNr0Riw/edit?usp=sharing'
+      },
+      {
+        date: 'May 2026',
+        title: 'Systematic Literature Review in Action',
+        venue: 'Academic Workshop on Literature Review and Bibliometrics, Politeknik Negeri Madiun, Indonesia',
+        slides: 'https://docs.google.com/presentation/d/1m7Dqkfl7GZDt-o-UfNLFgRFzPmUMPFY9UQNgYJKsed0/edit?usp=sharing'
+      },
+      {
+        date: 'Sep 2024',
+        title: 'Exploring a Century of Development in English Education Research, 1928–2024: A Bibliometric and Topic Modeling Analysis',
+        venue: 'International Conference on English Teaching and Learning Issues (ICETLI), IAIN Kudus, Indonesia',
+        slides: 'https://docs.google.com/presentation/d/18oO6JEaZ388PaNA0DJB25x2-mzPedhlS7p5PV9kysPs/edit?usp=sharing'
+      },
+      {
+        date: 'Nov 2023',
+        title: 'Into Computational Social Science Research in the Digital Age: New Data, New Approaches',
+        venue: 'ICEDUALL, Embassy of the Republic of Indonesia in Kuala Lumpur, Malaysia',
+        slides: 'https://docs.google.com/presentation/d/1l_O-LRxwR8STVEDNSB5t6BfwhDy9roApVDKprCGHy_Y/edit?usp=sharing'
+      },
+      {
+        date: 'Sep 2022',
+        title: 'The Quests for Equity-Centered Leaders: Exploring Equity Discourses within Theories of Action of American Urban School Districts',
+        venue: 'BIANKA 34, Embassy of the Republic of Indonesia in Washington, D.C., USA',
+        slides: 'https://docs.google.com/presentation/d/12pAAsaOXaZxzWMLUT-8F_G2Zr13FtF7hwJuV3cY8PUU/edit?usp=sharing'
+      }
+    ];
+
+    const state = {
+      category: 'all',
+      method: 'all',
+      query: '',
+      teachInst: 'all'
+    };
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function updateCategoryCounts() {
+      const counts = { all: PUBLICATIONS.length, journal: 0, review: 0, book: 0, aera: 0, policy: 0 };
+      PUBLICATIONS.forEach(p => {
+        if (counts[p.category] !== undefined) counts[p.category] += 1;
+      });
+      Object.keys(counts).forEach(k => {
+        const el = document.getElementById('count-' + k);
+        if (el) el.textContent = counts[k];
+      });
+    }
+
+    function renderPublications() {
+      const list = document.getElementById('pubList');
+      const summary = document.getElementById('pubResultSummary');
+      const resetBtn = document.getElementById('resetPubFilters');
+      if (!list || !summary || !resetBtn) return;
+
+      const q = state.query.trim().toLowerCase();
+      const filtered = PUBLICATIONS.filter(item => {
+        if (state.category !== 'all' && item.category !== state.category) return false;
+        if (state.method !== 'all' && item.method !== state.method) return false;
+        if (q) {
+          const hay = (item.title + ' ' + item.authors + ' ' + item.venue + ' ' + item.year + ' ' + item.badge).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const isFiltered = state.category !== 'all' || state.method !== 'all' || q.length > 0;
+      resetBtn.classList.toggle('hidden', !isFiltered);
+      summary.textContent = 'Showing ' + filtered.length + ' of ' + PUBLICATIONS.length + ' works';
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="py-10 text-center text-sm text-muted">No publications match your current filter. Try clearing the search or switching categories.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map((pub, idx) => {
+        const citationText = pub.authors + ' (' + pub.year + '). ' + pub.title + '. ' + pub.venue + '.' + (pub.url ? ' ' + pub.url : '');
+        const linkHtml = pub.url
+          ? '<a href="' + escapeHtml(pub.url) + '" target="_blank" rel="noopener noreferrer" class="text-navy hover:underline">' + escapeHtml(pub.linkLabel || 'Link') + ' ↗</a>'
+          : '';
+        return (
+          '<article class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">' +
+            '<div class="sm:col-span-2 flex sm:flex-col items-baseline gap-2">' +
+              '<span class="text-sm font-medium text-ink tabular-nums">' + escapeHtml(pub.year) + '</span>' +
+              '<span class="text-[11px] uppercase tracking-wider text-muted">' + escapeHtml(pub.badge) + '</span>' +
+            '</div>' +
+            '<div class="sm:col-span-10 space-y-1.5">' +
+              '<h3 class="font-editorial text-lg leading-snug font-medium text-ink">' + escapeHtml(pub.title) + '</h3>' +
+              '<p class="text-sm text-muted">' + escapeHtml(pub.authors) + '</p>' +
+              '<p class="text-sm italic text-muted">' + escapeHtml(pub.venue) + '</p>' +
+              '<div class="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">' +
+                '<span class="text-muted">' + escapeHtml(pub.method) + '</span>' +
+                linkHtml +
+                '<button type="button" class="copy-cite-btn text-muted hover:text-ink underline underline-offset-2" data-cite="' + escapeHtml(citationText) + '">Copy citation</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    function renderTeaching() {
+      const list = document.getElementById('teachList');
+      if (!list) return;
+      const filtered = TEACHING.filter(t => state.teachInst === 'all' || t.institution === state.teachInst);
+      list.innerHTML = filtered.map(t => (
+        '<div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-6 items-baseline">' +
+          '<div class="sm:col-span-3 text-xs sm:text-sm text-muted tabular-nums">' + escapeHtml(t.period) + '</div>' +
+          '<div class="sm:col-span-9 space-y-1">' +
+            '<p class="font-medium text-ink text-sm sm:text-[15px]">' + escapeHtml(t.course) + '</p>' +
+            '<p class="text-xs sm:text-sm text-muted">' + escapeHtml(t.role) + ' · ' + escapeHtml(t.instFull) + ' (' + escapeHtml(t.level) + ')</p>' +
+            '<p class="text-xs text-muted/90">' + escapeHtml(t.note) + '</p>' +
+          '</div>' +
+        '</div>'
+      )).join('');
+    }
+
+    function renderTalks() {
+      const list = document.getElementById('talksList');
+      if (!list) return;
+      list.innerHTML = TALKS.map(talk => (
+        '<li class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-6 items-baseline">' +
+          '<div class="sm:col-span-2 text-xs sm:text-sm text-muted tabular-nums">' + escapeHtml(talk.date) + '</div>' +
+          '<div class="sm:col-span-10 space-y-1">' +
+            '<p class="font-editorial text-base sm:text-lg font-medium text-ink leading-snug">' + escapeHtml(talk.title) + '</p>' +
+            '<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-muted">' +
+              '<span>' + escapeHtml(talk.venue) + '</span>' +
+              (talk.slides ? '<a href="' + escapeHtml(talk.slides) + '" target="_blank" rel="noopener noreferrer" class="text-navy hover:underline shrink-0">Slides ↗</a>' : '') +
+            '</div>' +
+          '</div>' +
+        '</li>'
+      )).join('');
+    }
+
+    function initEvents() {
+      // Mobile menu
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+      if (menuBtn && mobileMenu && iconOpen && iconClose) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', isOpen);
+          iconOpen.classList.toggle('hidden', !isOpen);
+          iconClose.classList.toggle('hidden', isOpen);
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Publication category tabs
+      const pubTabs = document.getElementById('pubTabs');
+      if (pubTabs) {
+        pubTabs.addEventListener('click', e => {
+          const btn = e.target.closest('button[data-category]');
+          if (!btn) return;
+          state.category = btn.dataset.category;
+          pubTabs.querySelectorAll('button[data-category]').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-muted', !active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          renderPublications();
+        });
+      }
+
+      // Method filter pills
+      const methodFilters = document.getElementById('methodFilters');
+      if (methodFilters) {
+        methodFilters.addEventListener('click', e => {
+          const btn = e.target.closest('button[data-method]');
+          if (!btn) return;
+          state.method = btn.dataset.method;
+          methodFilters.querySelectorAll('button[data-method]').forEach(b => {
+            b.classList.toggle('active', b === btn);
+          });
+          renderPublications();
+        });
+      }
+
+      // Search input
+      const searchInput = document.getElementById('pubSearch');
+      if (searchInput) {
+        searchInput.addEventListener('input', e => {
+          state.query = e.target.value;
+          renderPublications();
+        });
+      }
+
+      // Reset publication filters
+      const resetBtn = document.getElementById('resetPubFilters');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.category = 'all';
+          state.method = 'all';
+          state.query = '';
+          if (searchInput) searchInput.value = '';
+          if (pubTabs) {
+            pubTabs.querySelectorAll('button[data-category]').forEach(b => {
+              const active = b.dataset.category === 'all';
+              b.classList.toggle('active', active);
+              b.classList.toggle('bg-white', !active);
+              b.classList.toggle('text-muted', !active);
+              b.setAttribute('aria-selected', String(active));
+            });
+          }
+          if (methodFilters) {
+            methodFilters.querySelectorAll('button[data-method]').forEach(b => {
+              b.classList.toggle('active', b.dataset.method === 'all');
+            });
+          }
+          renderPublications();
+        });
+      }
+
+      // Copy citation (event delegation)
+      const pubList = document.getElementById('pubList');
+      if (pubList) {
+        pubList.addEventListener('click', e => {
+          const btn = e.target.closest('.copy-cite-btn');
+          if (!btn) return;
+          copyText(btn.dataset.cite || '', 'Citation copied to clipboard');
+        });
+      }
+
+      // Teaching filters
+      const teachFilters = document.getElementById('teachFilters');
+      if (teachFilters) {
+        teachFilters.addEventListener('click', e => {
+          const btn = e.target.closest('button[data-inst]');
+          if (!btn) return;
+          state.teachInst = btn.dataset.inst;
+          teachFilters.querySelectorAll('button[data-inst]').forEach(b => {
+            b.classList.toggle('active', b === btn);
+          });
+          renderTeaching();
+        });
+      }
+
+      // Copy email buttons
+      document.querySelectorAll('.copy-email-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          copyText(btn.dataset.email || '', 'Email copied: ' + (btn.dataset.email || ''));
+        });
+      });
+
+      // Active nav highlight on scroll
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = navLinks.map(l => document.getElementById(l.dataset.section)).filter(Boolean);
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach(l => l.classList.toggle('active', l.dataset.section === id));
+            }
+          });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+        sections.forEach(s => observer.observe(s));
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCategoryCounts();
+      renderPublications();
+      renderTeaching();
+      renderTalks();
+      initEvents();
+    });
+  </script>
+</body>
 </html>
