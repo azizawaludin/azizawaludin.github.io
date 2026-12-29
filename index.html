@@ -74,21 +74,6 @@
     #toast {
       transition: opacity 200ms ease, transform 200ms ease;
     }
-      html, body { transition: background-color 220ms ease, color 220ms ease; }
-    html[data-theme="dark"], html[data-theme="dark"] body, html[data-theme="dark"] .bg-paper { background-color: #0D111A !important; color: #F1F5F9 !important; }
-    html[data-theme="dark"] header.bg-paper\/95 { background-color: rgba(13, 17, 26, 0.92) !important; border-color: rgba(148, 163, 184, 0.16) !important; }
-    html[data-theme="dark"] .bg-white { background-color: #141B29 !important; }
-    html[data-theme="dark"] .bg-\[\#F3F1EC\], html[data-theme="dark"] .bg-\[\#EFF4F9\], html[data-theme="dark"] .bg-stone-50 { background-color: #1A2336 !important; }
-    html[data-theme="dark"] .text-ink { color: #F1F5F9 !important; }
-    html[data-theme="dark"] .text-muted { color: #94A3B8 !important; }
-    html[data-theme="dark"] .text-navy { color: #E2E8F0 !important; }
-    html[data-theme="dark"] .nav-link.active { color: #FFFFFF !important; font-weight: 700; border-bottom-color: #FFFFFF !important; }
-    html[data-theme="dark"] .border-hairline { border-color: rgba(148, 163, 184, 0.18) !important; }
-    html[data-theme="dark"] .tab-btn.active, html[data-theme="dark"] .tab-btn.active:hover, html[data-theme="dark"] .tab-btn.active:focus, html[data-theme="dark"] .method-btn.active, html[data-theme="dark"] .method-btn.active:hover, html[data-theme="dark"] .method-btn.active:focus, html[data-theme="dark"] .teach-btn.active, html[data-theme="dark"] .teach-btn.active:hover, html[data-theme="dark"] .teach-btn.active:focus { background-color: #FFFFFF !important; color: #111111 !important; border-color: #FFFFFF !important; }
-    
-    html[data-theme="dark"] input, html[data-theme="dark"] select { background-color: #141B29 !important; color: #F1F5F9 !important; border-color: rgba(148, 163, 184, 0.24) !important; }
-    html[data-theme="dark"] img[src*="portrait.png"] { filter: invert(1) brightness(0.92); }
-    html[data-theme="dark"] .univ-logo { background-color: rgba(248, 250, 252, 0.94); padding: 3px; border-radius: 6px; }
   </style>
 </head>
 <body class="bg-paper text-ink selection:bg-navy/15 selection:text-navy">
@@ -111,11 +96,6 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button id="themeToggleBtn" type="button" aria-label="Toggle day or night mode" title="Switch Day / Night mode" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-hairline bg-white text-xs font-medium text-ink hover:border-navy transition-colors cursor-pointer">
-          <svg id="themeSunIcon" class="w-3.5 h-3.5 hidden text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg id="themeMoonIcon" class="w-3.5 h-3.5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-          <span id="themeToggleText" class="hidden sm:inline">Night</span>
-        </button>
         <button
           id="mobileMenuBtn"
         type="button"
@@ -221,7 +201,7 @@
       <div class="md:col-span-8 space-y-10">
         <div class="space-y-4">
           <p class="font-editorial text-xl sm:text-2xl leading-relaxed text-ink">
-            I study how educational organizations build equity-centered leadership, combining computational social science with qualitative inquiry.
+            I study what systems support equity-centered educational practices, combining computational social science with qualitative inquiry.
           </p>
           <p class="text-[15px] leading-7 text-muted">
             I am a Lecturer in the Department of Data Science at Universitas Islam Internasional Indonesia (UIII), affiliated with the Department of Education, and an Honorary Associate/Fellow at the Wisconsin Center for Education Research (WCER), University of Wisconsin–Madison. A first-generation college graduate, I earned my Ph.D. in Educational Leadership and Policy Analysis at UW–Madison as a Fulbright Scholar, where my dissertation—<em>Networking for Equity</em>—received the 2025–2026 Dr. Carolyn Kelley Dissertation of the Year Award.
@@ -578,7 +558,7 @@
   <!-- Footer -->
   <footer class="border-t border-hairline mt-12">
     <div class="max-w-5xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
-      <p>&copy; <span id="footerYear">2027</span> Aziz Awaludin, Ph.D.</p>
+      <p>&copy; <span id="footerYear">2027</span> Aziz Awaludin</p>
       <div class="flex items-center gap-4">
         <a href="https://github.com/azizawaludin" target="_blank" rel="noopener noreferrer" class="hover:text-ink">GitHub</a>
         <a href="https://scholar.google.com/citations?user=jLnb3woAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Google Scholar</a>
@@ -2388,35 +2368,6 @@
       renderTalks();
       initEvents();
     });
-  </script>
-  <script>
-    (function () {
-      const KEY = 'aziz_portfolio_theme';
-      const btn = document.getElementById('themeToggleBtn');
-      const sun = document.getElementById('themeSunIcon');
-      const moon = document.getElementById('themeMoonIcon');
-      const txt = document.getElementById('themeToggleText');
-      function applyTheme(mode) {
-        const dark = mode === 'dark';
-        if (dark) { document.documentElement.setAttribute('data-theme', 'dark'); }
-        else { document.documentElement.removeAttribute('data-theme'); }
-        if (sun && moon && txt) {
-          sun.classList.toggle('hidden', !dark);
-          moon.classList.toggle('hidden', dark);
-          txt.textContent = dark ? 'Day' : 'Night';
-        }
-        try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (_) {}
-      }
-      let init = 'light';
-      try { const saved = localStorage.getItem(KEY); if (saved === 'dark' || saved === 'light') init = saved; } catch (_) {}
-      applyTheme(init);
-      if (btn) {
-        btn.addEventListener('click', () => {
-          const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          applyTheme(next);
-        });
-      }
-    })();
   </script>
 </body>
 </html>
