@@ -72,6 +72,21 @@
     #toast {
       transition: opacity 200ms ease, transform 200ms ease;
     }
+      html, body { transition: background-color 220ms ease, color 220ms ease; }
+    html[data-theme="dark"], html[data-theme="dark"] body, html[data-theme="dark"] .bg-paper { background-color: #0D111A !important; color: #F1F5F9 !important; }
+    html[data-theme="dark"] header.bg-paper\/95 { background-color: rgba(13, 17, 26, 0.92) !important; border-color: rgba(148, 163, 184, 0.16) !important; }
+    html[data-theme="dark"] .bg-white { background-color: #141B29 !important; }
+    html[data-theme="dark"] .bg-\[\#F3F1EC\], html[data-theme="dark"] .bg-\[\#EFF4F9\], html[data-theme="dark"] .bg-stone-50 { background-color: #1A2336 !important; }
+    html[data-theme="dark"] .text-ink { color: #F1F5F9 !important; }
+    html[data-theme="dark"] .text-muted { color: #94A3B8 !important; }
+    html[data-theme="dark"] .text-navy, html[data-theme="dark"] .nav-link.active { color: #93C5FD !important; }
+    html[data-theme="dark"] .nav-link.active { border-bottom-color: #93C5FD !important; }
+    html[data-theme="dark"] .border-hairline { border-color: rgba(148, 163, 184, 0.18) !important; }
+    html[data-theme="dark"] .tab-btn.active, html[data-theme="dark"] .tab-btn.active:hover, html[data-theme="dark"] .tab-btn.active:focus { background-color: #3B82F6 !important; color: #FFFFFF !important; border-color: #3B82F6 !important; }
+    html[data-theme="dark"] .method-btn.active, html[data-theme="dark"] .teach-btn.active { background-color: rgba(59, 130, 246, 0.2) !important; border-color: #60A5FA !important; color: #BFDBFE !important; }
+    html[data-theme="dark"] input, html[data-theme="dark"] select { background-color: #141B29 !important; color: #F1F5F9 !important; border-color: rgba(148, 163, 184, 0.24) !important; }
+    html[data-theme="dark"] img[src*="portrait.png"] { filter: invert(1) brightness(0.92); }
+    html[data-theme="dark"] .univ-logo { background-color: rgba(248, 250, 252, 0.94); padding: 3px; border-radius: 6px; }
   </style>
 </head>
 <body class="bg-paper text-ink selection:bg-navy/15 selection:text-navy">
@@ -93,8 +108,14 @@
         <a href="#contact" class="nav-link py-1 hover:text-ink transition-colors" data-section="contact">Contact</a>
       </nav>
 
-      <button
-        id="mobileMenuBtn"
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" type="button" aria-label="Toggle day or night mode" title="Switch Day / Night mode" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-hairline bg-white text-xs font-medium text-ink hover:border-navy transition-colors cursor-pointer">
+          <svg id="themeSunIcon" class="w-3.5 h-3.5 hidden text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="themeMoonIcon" class="w-3.5 h-3.5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span id="themeToggleText" class="hidden sm:inline">Night</span>
+        </button>
+        <button
+          id="mobileMenuBtn"
         type="button"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
@@ -107,6 +128,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
+      </div>
     </div>
 
     <!-- Mobile Menu -->
@@ -203,7 +225,7 @@
             I am a Lecturer in the Department of Data Science at Universitas Islam Internasional Indonesia (UIII), affiliated with the Department of Education, and an Honorary Associate/Fellow at the Wisconsin Center for Education Research (WCER), University of Wisconsin–Madison. A first-generation college graduate, I earned my Ph.D. in Educational Leadership and Policy Analysis at UW–Madison as a Fulbright Scholar, where my dissertation—<em>Networking for Equity</em>—received the 2025–2026 Dr. Carolyn Kelley Dissertation of the Year Award.
           </p>
           <p class="text-[15px] leading-7 text-muted">
-            My scholarship uses social network analysis (SNA), exponential random graph models (ERGMs), topic modeling, and mixed-methods discourse analysis to examine school leadership preparation, inter-organizational partnerships, generative AI in higher education, and global Islamic education scholarship. Beyond academic writing, I build open educational web applications and write books for students and young readers.
+            My scholarship uses social network analysis (SNA)—including exponential random graph models (ERGMs) and stochastic actor-oriented modeling (SAOM)—automated text analysis (including topic modeling and sentiment analysis), and mixed methods to examine school leadership preparation, inter-organizational partnerships, generative AI in higher education, and global Islamic education scholarship. Beyond academic writing, I build open educational web applications and write books for students and young readers.
           </p>
         </div>
 
@@ -212,28 +234,37 @@
           <h2 class="text-xs uppercase tracking-widest text-muted font-semibold">Education</h2>
           <ul class="space-y-4 text-sm">
             <li class="flex flex-col sm:flex-row sm:justify-between gap-1">
-              <div>
-                <p class="font-medium text-ink">Ph.D. in Educational Leadership and Policy Analysis</p>
+              <div class="flex items-start gap-3">
+                  <img src="logo-uw.png" alt="University of Wisconsin–Madison logo" class="univ-logo w-9 h-9 object-contain shrink-0 mt-0.5" loading="lazy" />
+                  <div>
+                    <p class="font-medium text-ink">Ph.D. in Educational Leadership and Policy Analysis</p>
                 <p class="text-muted">University of Wisconsin–Madison, USA · Advisor: Richard R. Halverson</p>
                 <p class="text-muted text-xs mt-1">
                   Dissertation: <a href="https://www.proquest.com/docview/3242882585/abstract/ED9238963FC449BPQ/1?accountid=465&amp;sourcetype=Dissertations%20&amp;Theses" target="_blank" rel="noopener noreferrer" class="text-navy hover:underline"><em>Networking for Equity: Investigating a Nationwide Initiative to Redesign School Principal Preparation Programs in the U.S.</em></a>
                 </p>
               </div>
-              <span class="text-muted shrink-0 tabular-nums">2021–2025</span>
+                </div>
+                <span class="text-muted shrink-0 tabular-nums">2021–2025</span>
             </li>
             <li class="flex flex-col sm:flex-row sm:justify-between gap-1">
-              <div>
-                <p class="font-medium text-ink">M.Ed. in General Education Studies</p>
+              <div class="flex items-start gap-3">
+                  <img src="logo-monash.png" alt="Monash University logo" class="univ-logo w-9 h-9 object-contain shrink-0 mt-0.5" loading="lazy" />
+                  <div>
+                    <p class="font-medium text-ink">M.Ed. in General Education Studies</p>
                 <p class="text-muted">Monash University, Melbourne, Australia · LPDP Scholar</p>
               </div>
-              <span class="text-muted shrink-0 tabular-nums">2016–2018</span>
+                </div>
+                <span class="text-muted shrink-0 tabular-nums">2016–2018</span>
             </li>
             <li class="flex flex-col sm:flex-row sm:justify-between gap-1">
-              <div>
-                <p class="font-medium text-ink">B.Ed. in English Education</p>
+              <div class="flex items-start gap-3">
+                  <img src="logo-uin.png" alt="UIN Syarif Hidayatullah Jakarta logo" class="univ-logo w-9 h-9 object-contain shrink-0 mt-0.5" loading="lazy" />
+                  <div>
+                    <p class="font-medium text-ink">B.Ed. in English Education</p>
                 <p class="text-muted">Syarif Hidayatullah State Islamic University (UIN) Jakarta, Indonesia · Best Graduate</p>
               </div>
-              <span class="text-muted shrink-0 tabular-nums">2010–2015</span>
+                </div>
+                <span class="text-muted shrink-0 tabular-nums">2010–2015</span>
             </li>
           </ul>
         </div>
@@ -2345,6 +2376,35 @@
       renderTalks();
       initEvents();
     });
+  </script>
+  <script>
+    (function () {
+      const KEY = 'aziz_portfolio_theme';
+      const btn = document.getElementById('themeToggleBtn');
+      const sun = document.getElementById('themeSunIcon');
+      const moon = document.getElementById('themeMoonIcon');
+      const txt = document.getElementById('themeToggleText');
+      function applyTheme(mode) {
+        const dark = mode === 'dark';
+        if (dark) { document.documentElement.setAttribute('data-theme', 'dark'); }
+        else { document.documentElement.removeAttribute('data-theme'); }
+        if (sun && moon && txt) {
+          sun.classList.toggle('hidden', !dark);
+          moon.classList.toggle('hidden', dark);
+          txt.textContent = dark ? 'Day' : 'Night';
+        }
+        try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (_) {}
+      }
+      let init = 'light';
+      try { const saved = localStorage.getItem(KEY); if (saved === 'dark' || saved === 'light') init = saved; } catch (_) {}
+      applyTheme(init);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+        });
+      }
+    })();
   </script>
 </body>
 </html>
