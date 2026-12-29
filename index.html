@@ -73,7 +73,7 @@
     }
     #toast {
       transition: opacity 200ms ease, transform 200ms ease;
-    }
+    } .goog-te-banner-frame.skiptranslate, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame, .goog-tooltip { display: none !important; } body { top: 0px !important; } .lang-wrap { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.5rem; border: 1px solid #E5E4DE; border-radius: 0.25rem; background-color: #FFFFFF; color: #525252; position: relative; transition: border-color 150ms ease, color 150ms ease; } .lang-wrap:hover, .lang-wrap:focus-within { border-color: #1A1A1A; color: #1A1A1A; } #langSelect { -webkit-appearance: none; appearance: none; background-color: transparent; color: #1A1A1A; border: none; font-size: 0.75rem; font-weight: 500; padding: 0 1rem 0 0; cursor: pointer; outline: none; } #langSelect:focus { outline: none; } .lang-chevron { position: absolute; right: 0.45rem; pointer-events: none; color: #737373; } @media (max-width: 767px) { .hero-identity-row { align-items: flex-end !important; } .hero-identity-text { padding-bottom: 12px !important; } }
   </style>
 </head>
 <body class="bg-paper text-ink selection:bg-navy/15 selection:text-navy">
@@ -95,7 +95,7 @@
         <a href="#contact" class="nav-link py-1 hover:text-ink transition-colors" data-section="contact">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2"> <div class="lang-wrap notranslate"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><select id="langSelect" aria-label="Translate page" class="notranslate"><option value="en" selected>English</option><option value="id">Bahasa Indonesia</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="pt">Português</option><option value="ru">Русский</option><option value="hi">हिन्दी</option><option value="tr">Türkçe</option><option value="ms">Bahasa Melayu</option><option value="nl">Nederlands</option><option value="it">Italiano</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="ur">اردو</option><option value="fa">فارسی</option></select><svg class="lang-chevron w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></div>
         <button
           id="mobileMenuBtn"
         type="button"
@@ -133,11 +133,11 @@
     <section id="about" class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
       <!-- Left Rail: Identity & Academic Links -->
       <aside class="md:col-span-4 space-y-6 md:sticky md:top-24">
-        <div class="flex items-center gap-4 md:block md:space-y-4">
+        <div class="flex items-center gap-4 md:block md:space-y-4 hero-identity-row">
           <div class="w-28 h-36 md:w-48 md:h-60 overflow-hidden shrink-0">
             <img id="portraitImg" alt="Black ink line portrait of Aziz Awaludin, Ph.D." class="w-full h-full object-contain object-left-top" />
           </div>
-          <div>
+          <div class="hero-identity-text">
             <p class="text-xs uppercase tracking-widest text-muted font-medium">Fulbright Scholar</p>
             <h1 class="font-editorial text-xl sm:text-2xl font-medium tracking-tight text-ink mt-1">
               Aziz Awaludin, Ph.D.
@@ -2368,6 +2368,6 @@
       renderTalks();
       initEvents();
     });
-  </script>
+  </script> <div id="google_translate_element" style="display:none;"></div><script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'google_translate_element');}(function(){function getCookieLang(){var m=document.cookie.match(/(?:^|;\s*)googtrans=([^;]*)/);if(!m)return 'en';var parts=decodeURIComponent(m[1]).split('/');return parts.length>=3&&parts[2]?parts[2]:'en';}function setGoogTransCookie(val){var host=location.hostname;var domainPart=host&&host.indexOf('.')!==-1?'; domain=.'+host.replace(/^www\./,''):'';if(!val||val==='en'){document.cookie='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';if(domainPart){document.cookie='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/'+domainPart;}document.cookie='googtrans=/en/en; path=/;';}else{var cv='/en/'+val;document.cookie='googtrans='+cv+'; path=/;';if(domainPart){document.cookie='googtrans='+cv+'; path=/'+domainPart;}}}function triggerGoogleTranslate(lang){var sel=document.querySelector('.goog-te-combo');if(sel){sel.value=lang==='en'?'':lang;sel.dispatchEvent(new Event('change'));return true;}return false;}function initLangSelector(){var langSel=document.getElementById('langSelect');if(!langSel)return;var cur=getCookieLang();if(langSel.querySelector('option[value="'+cur+'"]')){langSel.value=cur;}else{langSel.value='en';}langSel.addEventListener('change',function(){var lang=langSel.value;setGoogTransCookie(lang);if(lang==='en'){var restored=triggerGoogleTranslate('en');if(!restored){location.reload();return;}document.cookie='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';var h=location.hostname;if(h&&h.indexOf('.')!==-1){document.cookie='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.'+h.replace(/^www\./,'');}}else{if(!triggerGoogleTranslate(lang)){var tries=0;var iv=setInterval(function(){tries++;if(triggerGoogleTranslate(lang)||tries>20){clearInterval(iv);if(tries>20)location.reload();}},200);}}});}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initLangSelector);}else{initLangSelector();}})();</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
